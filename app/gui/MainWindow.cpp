@@ -465,8 +465,8 @@ void MainWindow::ShowAbout() {
                 ".app/.ipa bundles, provisioning profiles and signature-aware verification.<br/><br/>"
                 "Also in 2.0.0: dark/light theme, drag &amp; drop, live progress, persisted options, "
                 "log export, batch mode, output verification and verbose diagnostics.<br/><br/>"
-                "Also in 2.2.0: sceKeyboardGetKey2Char now translates the 106-key (Japanese) "
-                "keyboard arrangement instead of rejecting it.<br/><br/>"
+                "Also in 2.2.0: Ryty ships English only; the 101-key (US) keyboard "
+                "arrangement is the only supported layout.<br/><br/>"
                 "Ryty is a fork of AnyPS5, licensed under the GNU GPL v2.")
             .arg(QLatin1String(GuiVersion)));
 }

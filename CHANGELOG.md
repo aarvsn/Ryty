@@ -11,6 +11,13 @@ log and the existing documentation.
   the RytyNet bridge (`RYTNET_VERSION`, `User-Agent`), the Metal bridge
   capability value and the Apple `LC_SOURCE_VERSION` payload (`2.2.0.0`).
 
+### Language
+
+* Ryty is English only. The Linux AppImage and Windows package no longer ship
+  Qt translation catalogs, and `sceKeyboardGetKey2Char` supports only the
+  101-key (US) arrangement; the 106-key (Japanese) layout returns
+  `KEYBOARD_ERROR_INVALID_ARG`.
+
 ## 2.1.0
 
 This release focuses on Intel CPU support: the AMD-only instruction lowering

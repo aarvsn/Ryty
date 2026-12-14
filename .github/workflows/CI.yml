@@ -4,7 +4,7 @@ name: CI
 # bundles the Qt6 runtime with the GUI so it runs standalone, runs the test
 # suite, and publishes artifacts (and GitHub releases for v* tags).
 #
-# Outputs per platform:
+# Outputs per platform (English only; no Qt translation catalogs):
 #   Linux   : Ryty-<ver>-linux-x86_64.zip  (CLI binary + Ryty-GUI AppImage with
 #                                             Qt6 libs/plugins embedded)
 #   Windows : Ryty-<ver>-windows-x86_64.zip (ryty.exe, ryty-gui.exe + windeployqt
@@ -42,7 +42,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            ninja-build zip libgl1-mesa-dev \
+            ninja-build zip file patchelf libgl1-mesa-dev \
             libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 \
             libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-randr0 \
             libxcb-xinerama0 libxcb-xkb1
@@ -90,7 +90,6 @@ jobs:
         run: |
           set -euo pipefail
           VER="${{ steps.ver.outputs.version }}"
-          CLI_EXE="${{ steps.locate.outputs.cli_exe }}"
           GUI_EXE="${{ steps.locate.outputs.gui_exe }}"
 
           mkdir -p ci-tools AppDir
@@ -104,15 +103,24 @@ jobs:
           export VERSION="$VER"
           export PATH="$QT_ROOT_DIR/bin:$PATH"
 
-          # Phase 1: deploy binaries, Qt6 libs + plugins, desktop file, icon.
+          # Phase 1: deploy the GUI binary, Qt6 libs + plugins, desktop file,
+          # icon. The CLI is statically linked and ships in the zip; passing it
+          # to linuxdeploy makes patchelf fail on the missing .dynamic section.
           ./ci-tools/linuxdeploy-x86_64.AppImage \
             --appimage-extract-and-run \
             --appdir "$PWD/AppDir" \
-            -e "$CLI_EXE" \
             -e "$GUI_EXE" \
             -i ci/ryty.png \
             -d ci/ryty-gui.desktop \
             --plugin qt
+
+          # Ryty is English only: drop the Qt translation catalogs that the
+          # plugin deploys so no other language ships in the AppImage.
+          rm -rf AppDir/usr/translations
+          if find AppDir -path '*/translations/*.qm' | grep -q .; then
+            echo "::error::Qt translation catalogs must not be bundled"
+            exit 1
+          fi
 
           # Phase 2: ship the offscreen platform plugin too so the AppImage
           # can be smoke-tested (and used) on headless machines.
@@ -239,6 +247,12 @@ jobs:
           WINDEPLOY="$(command -v windeployqt6 || command -v windeployqt)"
           echo "Using $WINDEPLOY"
           "$WINDEPLOY" --release --no-translations --dir "$STAGE" --compiler-runtime "$STAGE/ryty-gui.exe"
+
+          # Ryty is English only: no Qt translation catalogs in the package.
+          if find "$STAGE" -name '*.qm' | grep -q .; then
+            echo "::error::Qt translation catalogs must not be bundled"
+            exit 1
+          fi
 
           # Defensive: make sure all dependent MinGW and UCRT64 runtime DLLs are present
           # even if windeployqt skipped them.

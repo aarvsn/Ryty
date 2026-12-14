@@ -109,69 +109,12 @@ void TestUsArrangementCharacters() {
     std::printf("  -> PASSED!\n");
 }
 
-void TestJpArrangementCharacters() {
-    std::printf("[Test] Running TestJpArrangementCharacters...\n");
-    const auto jpA = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x04);
-    CHECK_EQ(jpA.result, KEYBOARD_OK);
-    CHECK_EQ(jpA.data.char_code, 'a');
-    const auto jpShiftA = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x04);
-    CHECK_EQ(jpShiftA.data.char_code, 'A');
-    const auto jpZero = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x27);
-    CHECK_EQ(jpZero.data.char_code, '0');
-    const auto jpShiftZero = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x27);
-    CHECK_EQ(jpShiftZero.data.char_code, '~');
-    const auto jpShiftTwo = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x1f);
-    CHECK_EQ(jpShiftTwo.data.char_code, '"');
-    const auto jpShiftSix = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x23);
-    CHECK_EQ(jpShiftSix.data.char_code, '&');
-    const auto jpShiftSeven = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x24);
-    CHECK_EQ(jpShiftSeven.data.char_code, '\'');
-    const auto jpShiftNine = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x26);
-    CHECK_EQ(jpShiftNine.data.char_code, ')');
-    const auto jpHo = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x2d);
-    CHECK_EQ(jpHo.data.char_code, '-');
-    const auto jpShiftHo = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x2d);
-    CHECK_EQ(jpShiftHo.data.char_code, '=');
-    const auto jpHe = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x2e);
-    CHECK_EQ(jpHe.data.char_code, '^');
-    const auto jpShiftHe = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x2e);
-    CHECK_EQ(jpShiftHe.data.char_code, '~');
-    const auto jpAt = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x2f);
-    CHECK_EQ(jpAt.data.char_code, '@');
-    const auto jpShiftAt = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x2f);
-    CHECK_EQ(jpShiftAt.data.char_code, '`');
-    const auto jpLeftBracket = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x30);
-    CHECK_EQ(jpLeftBracket.data.char_code, '[');
-    const auto jpShiftLeftBracket = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x30);
-    CHECK_EQ(jpShiftLeftBracket.data.char_code, '{');
-    const auto jpRightBracket = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x31);
-    CHECK_EQ(jpRightBracket.data.char_code, ']');
-    const auto jpShiftRightBracket = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x31);
-    CHECK_EQ(jpShiftRightBracket.data.char_code, '}');
-    const auto jpSemicolon = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x33);
-    CHECK_EQ(jpSemicolon.data.char_code, ';');
-    const auto jpShiftSemicolon = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x33);
-    CHECK_EQ(jpShiftSemicolon.data.char_code, '+');
-    const auto jpColon = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x34);
-    CHECK_EQ(jpColon.data.char_code, ':');
-    const auto jpShiftColon = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x34);
-    CHECK_EQ(jpShiftColon.data.char_code, '*');
-    const auto jpHankaku = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x35);
-    CHECK_EQ(jpHankaku.result, KEYBOARD_OK);
-    CHECK_EQ(jpHankaku.data.char_code, 0);
-    CHECK_EQ(jpHankaku.data.processed, 0);
-    CHECK_EQ(jpHankaku.data.length, 0);
-    const auto jpShiftHankaku = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x35);
-    CHECK_EQ(jpShiftHankaku.data.char_code, 0);
-    CHECK_EQ(jpShiftHankaku.data.processed, 0);
-    const auto jpRo = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x64);
-    CHECK_EQ(jpRo.data.char_code, '\\');
-    const auto jpShiftRo = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x64);
-    CHECK_EQ(jpShiftRo.data.char_code, '_');
-    const auto jpIsoKey = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x32);
-    CHECK_EQ(jpIsoKey.data.char_code, 0);
-    const auto jpKeyPadDigit = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, KEYBOARD_LED_NUM_LOCK, 0, 0x5a);
-    CHECK_EQ(jpKeyPadDigit.data.char_code, '2');
+void TestNonUsArrangementRejected() {
+    std::printf("[Test] Running TestNonUsArrangementRejected...\n");
+    KeyboardCharData data{};
+    CHECK_EQ(sceKeyboardGetKey2Char(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x04, &data), KEYBOARD_ERROR_INVALID_ARG);
+    CHECK_EQ(sceKeyboardGetKey2Char(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, KEYBOARD_MOD_LEFT_SHIFT, 0x1e, &data), KEYBOARD_ERROR_INVALID_ARG);
+    CHECK_EQ(sceKeyboardGetKey2Char(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x2f, &data), KEYBOARD_ERROR_INVALID_ARG);
     std::printf("  -> PASSED!\n");
 }
 
@@ -181,15 +124,16 @@ void TestModifiersDoNotAlterCharacters() {
     CHECK_EQ(ctrlA.data.char_code, 'a');
     const auto altA = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_101, 0, HID_MOD_LEFT_ALT, 0x04);
     CHECK_EQ(altA.data.char_code, 'a');
-    const auto jpCtrlOne = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, HID_MOD_LEFT_CTRL, 0x1e);
-    CHECK_EQ(jpCtrlOne.data.char_code, '1');
+    const auto ctrlOne = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_101, 0, HID_MOD_LEFT_CTRL, 0x1e);
+    CHECK_EQ(ctrlOne.data.char_code, '1');
     std::printf("  -> PASSED!\n");
 }
 
 void TestProcessedAndLengthFields() {
     std::printf("[Test] Running TestProcessedAndLengthFields...\n");
-    const auto mapped = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_106, 0, 0, 0x2f);
+    const auto mapped = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_101, 0, 0, 0x2f);
     CHECK_EQ(mapped.result, KEYBOARD_OK);
+    CHECK_EQ(mapped.data.char_code, '[');
     CHECK_EQ(mapped.data.processed, 1);
     CHECK_EQ(mapped.data.length, 1);
     const auto unmapped = Translate(KEYBOARD_HANDLE, KEYBOARD_ARRANGEMENT_101, 0, 0, 0x29);
@@ -206,7 +150,7 @@ int main() {
     std::printf("== libSceKeyboard tests ==\n");
     TestValidationPaths();
     TestUsArrangementCharacters();
-    TestJpArrangementCharacters();
+    TestNonUsArrangementRejected();
     TestModifiersDoNotAlterCharacters();
     TestProcessedAndLengthFields();
     if (failures != 0) {
