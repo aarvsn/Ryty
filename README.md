@@ -18,7 +18,7 @@ inside the README, refreshed every day by the [README progress
 workflow](.github/workflows/readme-progress.yml).
 
 <!-- PROGRESS:START (this block is regenerated daily by .github/workflows/readme-progress.yml with tools/update_readme_progress.py; do not edit by hand) -->
-### Live progress - updated 2026-12-30
+### Live progress - updated 2026-12-31
 
 ```text
 Libraries     ██████████████░░░░░░░░░░░░░░░░  18308/39615 (46.21%)
