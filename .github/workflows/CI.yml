@@ -263,7 +263,7 @@ jobs:
       # they run on a native CPython.
       - name: Set up a native Windows Python for the tool tests
         id: windows-python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
